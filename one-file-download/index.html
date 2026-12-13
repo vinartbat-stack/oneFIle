@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Скачать файл</title>
+  <meta name="description" content="Единственный файл для скачивания.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#08090a">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="card">
+    <header class="card__head">
+      <span class="label">
+        <span class="label__dot"></span>
+        Один файл
+      </span>
+      <span class="version">v<span id="version">1.0.0</span></span>
+    </header>
+
+    <section class="file">
+      <div class="file__icon">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 2.75h7.2L19 8.55V19.5a1.75 1.75 0 0 1-1.75 1.75H6A1.75 1.75 0 0 1 4.25 19.5V4.5A1.75 1.75 0 0 1 6 2.75Z"
+                stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M13 2.75v6h6" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="file__meta">
+        <h1 class="file__name" id="fileName">release.zip</h1>
+        <p class="file__sub">
+          <span id="fileSize">—</span>
+          <span class="file__sep">·</span>
+          <time id="fileDate">—</time>
+        </p>
+      </div>
+    </section>
+
+    <button class="download" id="downloadBtn" type="button">
+      <svg class="download__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 3.5v11m0 0 4.25-4.25M12 14.5 7.75 10.25" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M4.5 16.5v1.75A2.25 2.25 0 0 0 6.75 20.5h10.5a2.25 2.25 0 0 0 2.25-2.25V16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span class="download__label" id="downloadLabel">Скачать</span>
+      <span class="download__size" id="downloadSize"></span>
+    </button>
+
+    <div class="progress" id="progress" hidden>
+      <div class="progress__track">
+        <span class="progress__fill" id="progressFill"></span>
+      </div>
+      <div class="progress__stats">
+        <span id="progressText">0%</span>
+        <span id="progressSpeed"></span>
+      </div>
+    </div>
+
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+
+    <section class="checksum">
+      <div class="checksum__head">
+        <span class="checksum__label">SHA-256</span>
+        <button class="copy" id="copyBtn" type="button" aria-label="Скопировать SHA-256">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M15 6.5V5.75A1.75 1.75 0 0 0 13.25 4h-7.5A1.75 1.75 0 0 0 4 5.75v7.5A1.75 1.75 0 0 0 5.75 15h.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span class="copy__text">Копировать</span>
+        </button>
+      </div>
+      <code id="sha256">—</code>
+    </section>
+
+    <footer class="card__foot">
+      Единственный файл. Без зеркал и рекламы.
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

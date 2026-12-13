@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Админка — один файл</title>
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#08090a">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <!-- Вход -->
+  <main class="card" id="loginView">
+    <header class="head">
+      <span class="label">Админ</span>
+      <a class="link" href="/">На сайт</a>
+    </header>
+
+    <h1 class="title">Вход</h1>
+    <p class="hint">
+      Пароль задаётся при первом запуске сервера или командой
+      <code>--set-password</code>.
+    </p>
+
+    <form class="form" id="loginForm" autocomplete="on">
+      <label class="field">
+        <span class="field__label">Пароль</span>
+        <input class="input" id="password" name="password" type="password"
+               autocomplete="current-password" required autofocus>
+      </label>
+      <button class="btn" id="loginBtn" type="submit">Войти</button>
+      <p class="msg" id="loginMsg" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <!-- Панель -->
+  <main class="card" id="panelView" hidden>
+    <header class="head">
+      <span class="label"><span class="dot"></span>Админ</span>
+      <button class="link" id="logoutBtn" type="button">Выйти</button>
+    </header>
+
+    <section class="section">
+      <h1 class="title">Текущий файл</h1>
+      <dl class="info">
+        <div class="info__row">
+          <dt>Название</dt>
+          <dd id="curName">—</dd>
+        </div>
+        <div class="info__row">
+          <dt>Версия</dt>
+          <dd id="curVersion">—</dd>
+        </div>
+        <div class="info__row">
+          <dt>Размер</dt>
+          <dd id="curSize">—</dd>
+        </div>
+        <div class="info__row">
+          <dt>Обновлён</dt>
+          <dd id="curDate">—</dd>
+        </div>
+        <div class="info__row info__row--stack">
+          <dt>SHA-256</dt>
+          <dd class="mono" id="curSha">—</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="section">
+      <h2 class="title">Заменить файл</h2>
+
+      <form class="form" id="uploadForm">
+        <label class="drop" id="drop">
+          <input class="drop__input" id="fileInput" type="file">
+          <span class="drop__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 16V5m0 0-4 4m4-4 4 4" stroke="currentColor" stroke-width="1.7"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M4.5 15.5v2.25A2.25 2.25 0 0 0 6.75 20h10.5a2.25 2.25 0 0 0 2.25-2.25V15.5"
+                    stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="drop__text" id="dropHint">Перетащите файл или нажмите</span>
+        </label>
+
+        <div class="grid">
+          <label class="field">
+            <span class="field__label">Версия</span>
+            <input class="input" id="versionInput" type="text" maxlength="32" placeholder="1.0.0">
+          </label>
+          <label class="field">
+            <span class="field__label">Название на сайте</span>
+            <input class="input" id="nameInput" type="text" maxlength="120" placeholder="как у файла">
+          </label>
+        </div>
+
+        <button class="btn" id="uploadBtn" type="submit" disabled>Загрузить</button>
+
+        <div class="upload-progress" id="uploadProgress" hidden>
+          <div class="upload-progress__track">
+            <span class="upload-progress__fill" id="uploadFill"></span>
+          </div>
+          <span class="upload-progress__pct" id="uploadPct">0%</span>
+        </div>
+
+        <p class="msg" id="uploadMsg" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <footer class="foot">
+      <span id="limit">—</span>
+      <span class="foot__sep">·</span>
+      <a class="link" href="/">Открыть сайт</a>
+    </footer>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>
